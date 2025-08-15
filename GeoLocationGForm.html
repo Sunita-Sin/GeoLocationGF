@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Auto Location Capture</title>
+</head>
+<body>
+  <h2>Getting your location...</h2>
+  <script>
+    const formBaseURL = "https://docs.google.com/forms/d/e/1FAIpQLScuO-YPROzhYzwE6VE_qOMKER-x7x1iVBUwpAUDk14wYWe2Hw/formResponse";
+    const latField = "entry.1234209837"; // Replace with your Latitude entry ID
+    const lonField = "entry.1230254703"; // Replace with your Longitude entry ID
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(position) {
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+
+        // Auto-submit to Google Form
+        const submitURL = `${formBaseURL}?${latField}=${latitude}&${lonField}=${longitude}`;
+        window.location.href = submitURL;
+      }, function(error) {
+        alert("Location access denied.");
+      });
+    } else {
+      alert("Geolocation is not supported by your browser.");
+    }
+  </script>
+</body>
+</html>
